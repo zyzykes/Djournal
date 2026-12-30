@@ -16,3 +16,7 @@ alter table public.monthly_stories enable row level security;
 
 -- No public policies on purpose: the table is reachable only through the
 -- service role key, which bypasses RLS and never reaches the browser.
+
+-- Ensure the server-side service role can read/write the cache table.
+-- (Some projects don't grant table privileges to service_role by default.)
+grant select, insert, update on public.monthly_stories to service_role;
