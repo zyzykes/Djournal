@@ -378,11 +378,11 @@ function loadAllStories(token) {
     .map((group, index) => (group.length ? index + 1 : 0))
     .filter(Boolean);
 
-  // Keep at most three story requests in flight so an AI-backed month never
-  // fires twelve generation calls at once.
+  // Load stories one at a time to avoid Gemini free-tier rate/quota bursts.
+  // Successful AI results are cached server-side, so later loads are cheap.
   let cursor = 0;
   const workers = Array.from(
-    { length: Math.min(3, monthsWithNotes.length) },
+    { length: Math.min(1, monthsWithNotes.length) },
     async () => {
       while (cursor < monthsWithNotes.length) {
         const month = monthsWithNotes[cursor];

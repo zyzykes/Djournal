@@ -309,9 +309,14 @@ async function generateWithGemini(month, year, notes) {
   const configured = (process.env.GEMINI_MODEL || '').trim();
   // Keep this small: Vercel functions have a hard maxDuration (30s in vercel.json),
   // so we must fail fast and let the handler fall back instead of being killed.
-  const candidates = [configured, 'gemini-flash-latest', 'gemini-3-flash-preview'].filter(
-    (m, i, arr) => m && arr.indexOf(m) === i
-  );
+  // Lite models are tried as fallbacks because they often have separate quota buckets.
+  const candidates = [
+    configured,
+    'gemini-flash-lite-latest',
+    'gemini-3.1-flash-lite',
+    'gemini-flash-latest',
+    'gemini-3-flash-preview',
+  ].filter((m, i, arr) => m && arr.indexOf(m) === i);
 
   const userPrompt = buildStoryPrompt(month, year, notes);
   let lastError = null;
