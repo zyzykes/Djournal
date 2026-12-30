@@ -307,51 +307,44 @@ async function generateWithGemini(month, year, notes) {
   if (!apiKey) return null;
 
   const configured = (process.env.GEMINI_MODEL || '').trim();
-  const candidates = [
-    configured,
-    'gemini-flash-latest',
-    'gemini-2.5-flash-lite',
-    'gemini-3-flash-preview',
-  ].filter((m, i, arr) => m && arr.indexOf(m) === i);
+  // Keep this small: Vercel functions have a hard maxDuration (30s in vercel.json),
+  // so we must fail fast and let the handler fall back instead of being killed.
+  const candidates = [configured, 'gemini-flash-latest', 'gemini-3-flash-preview'].filter(
+    (m, i, arr) => m && arr.indexOf(m) === i
+  );
 
   const userPrompt = buildStoryPrompt(month, year, notes);
   let lastError = null;
 
   for (const model of candidates) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    for (let attempt = 0; attempt < 2; attempt += 1) {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-          generationConfig: {
-            temperature: 0.4,
-            responseMimeType: 'application/json',
-          },
-        }),
-        signal: AbortSignal.timeout(45000),
-      });
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+        generationConfig: {
+          temperature: 0.4,
+          responseMimeType: 'application/json',
+        },
+      }),
+      signal: AbortSignal.timeout(12000),
+    });
 
-      if (res.ok) {
-        const data = await res.json();
-        const content = (data?.candidates?.[0]?.content?.parts || [])
-          .map((part) => (typeof part?.text === 'string' ? part.text : ''))
-          .join('')
-          .trim();
-        const raw = parseStoryJson(content, `Gemini (${model})`);
-        return normalizeStory(raw, month, notes);
-      }
-
-      const detail = await res.text().catch(() => '');
-      lastError = new Error(`Gemini request failed (${res.status}, ${model}): ${detail.slice(0, 200)}`);
-
-      // Retry transient overload/rate-limit; otherwise try next model.
-      const retryable = res.status === 429 || res.status === 503;
-      if (!retryable || attempt === 1) break;
-      await new Promise((resolve) => setTimeout(resolve, 1200));
+    if (res.ok) {
+      const data = await res.json();
+      const content = (data?.candidates?.[0]?.content?.parts || [])
+        .map((part) => (typeof part?.text === 'string' ? part.text : ''))
+        .join('')
+        .trim();
+      const raw = parseStoryJson(content, `Gemini (${model})`);
+      return normalizeStory(raw, month, notes);
     }
+
+    const detail = await res.text().catch(() => '');
+    lastError = new Error(`Gemini request failed (${res.status}, ${model}): ${detail.slice(0, 200)}`);
+    // On transient overload/rate-limit, try the next model; other errors also fall through.
   }
 
   throw lastError || new Error('Gemini request failed.');
