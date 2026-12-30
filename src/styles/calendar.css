@@ -1,0 +1,227 @@
+.cal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-bottom: clamp(14px, 1.8vw, 20px);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+}
+
+.legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  flex: none;
+}
+
+.legend__swatch--empty {
+  background: transparent;
+  border: 1.5px dashed var(--ink);
+  opacity: 0.45;
+}
+
+.cal-toolbar__hint {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 18px);
+  animation: gridIn 0.45s var(--ease) backwards;
+}
+
+@keyframes gridIn {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.cal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 16px 14px;
+  border: 1.5px solid rgba(23, 23, 18, 0.26);
+  border-radius: 24px;
+  background: var(--m-bg);
+  color: var(--m-text);
+  transition:
+    translate 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.cal-card:hover {
+  translate: 0 -4px;
+  box-shadow: 5px 5px 0 rgba(23, 23, 18, 0.16);
+}
+
+.cal-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cal-card__month {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: clamp(0.96rem, 1.2vw, 1.14rem);
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.cal-card__month .icon {
+  width: 0.78em;
+  height: 0.78em;
+  opacity: 0.55;
+  transition:
+    transform 0.2s var(--ease),
+    opacity 0.2s var(--ease);
+}
+
+.cal-card__month:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.cal-card__month:hover .icon {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.cal-card__count {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.62;
+  white-space: nowrap;
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  text-align: center;
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0.48;
+}
+
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.cal-day {
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: clamp(0.64rem, 0.9vw, 0.76rem);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.cal-day--empty {
+  opacity: 0.36;
+  font-weight: 500;
+}
+
+.cal-day--pad {
+  visibility: hidden;
+}
+
+.cal-day--active {
+  background: var(--m-text);
+  color: var(--m-bg);
+  font-weight: 700;
+  transition:
+    transform 0.18s var(--ease),
+    box-shadow 0.18s var(--ease);
+}
+
+.cal-day--active:hover {
+  transform: scale(1.15);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.cal-day--active:focus-visible {
+  outline: 2px solid var(--m-text);
+  outline-offset: 2px;
+}
+
+.cal-card--skeleton {
+  min-height: 236px;
+  background: rgba(23, 23, 18, 0.055);
+  border-color: transparent;
+}
+
+.cal-card--skeleton:hover {
+  translate: 0 0;
+  box-shadow: none;
+}
+
+@media (max-width: 1100px) {
+  .cal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .cal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .cal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cal-card {
+    padding: 16px 18px 14px;
+  }
+
+  .cal-day {
+    font-size: 0.78rem;
+  }
+}

@@ -1,0 +1,344 @@
+/* --------------------------------------------------------------- Closing */
+
+.closing {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin-top: clamp(40px, 6vw, 84px);
+  padding-block: clamp(66px, 9vw, 126px) clamp(28px, 4vw, 42px);
+  border-radius: clamp(24px, 3vw, 38px) clamp(24px, 3vw, 38px) 0 0;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.closing__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(16px, 2.2vw, 26px);
+}
+
+.closing__eyebrow {
+  color: rgba(255, 249, 236, 0.64);
+}
+
+.closing__eyebrow .eyebrow__dot {
+  border-color: var(--cream);
+  background: var(--pink);
+}
+
+.closing__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 10.6vw, 9.6rem);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.closing__year span {
+  display: inline-block;
+}
+
+.closing__line {
+  max-width: 28ch;
+  font-size: clamp(1.15rem, 2vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(255, 249, 236, 0.82);
+}
+
+.closing__dots-wrap {
+  width: 100%;
+  margin-top: clamp(6px, 1.6vw, 18px);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.year-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 800px;
+}
+
+.year-dot {
+  width: clamp(7px, 0.85vw, 10px);
+  height: clamp(7px, 0.85vw, 10px);
+  border-radius: 2.5px;
+  flex: none;
+  opacity: 0.16;
+}
+
+.year-dot--on {
+  opacity: 1;
+}
+
+.closing__dots-cap {
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(255, 249, 236, 0.46);
+}
+
+.closing__foot {
+  width: 100%;
+  margin-top: clamp(10px, 2.4vw, 28px);
+  padding-top: clamp(16px, 2vw, 22px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+  border-top: 1.5px solid rgba(255, 249, 236, 0.16);
+}
+
+.closing__tagline {
+  max-width: 48ch;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: rgba(255, 249, 236, 0.72);
+}
+
+.closing__mark {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.closing__mark .icon {
+  width: 100%;
+  height: 100%;
+}
+
+.closing__mark--a {
+  top: 9%;
+  right: 6%;
+  width: clamp(90px, 13vw, 190px);
+  color: var(--pink);
+  opacity: 0.9;
+  animation: spin 45s linear infinite;
+}
+
+.closing__mark--b {
+  top: 30%;
+  right: 19%;
+  width: clamp(36px, 4.4vw, 62px);
+  color: var(--yellow);
+  opacity: 0.9;
+  rotate: 12deg;
+  animation: spin 30s linear infinite reverse;
+}
+
+/* ----------------------------------------------------------- Day modal */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 15, 11, 0.64);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: backdropIn 0.22s ease backwards;
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.day-modal {
+  width: min(100%, 580px);
+  max-height: min(88svh, 760px);
+  overflow: auto;
+  border: 2px solid var(--ink);
+  border-radius: 28px;
+  background: var(--paper-2);
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.32);
+  animation: modalIn 0.34s var(--ease) backwards;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+.day-modal__band {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  min-height: 164px;
+  padding: 44px clamp(20px, 3vw, 28px) clamp(18px, 2.6vw, 24px);
+  border-bottom: 2px solid var(--ink);
+  background: var(--m-bg);
+  color: var(--m-text);
+}
+
+.day-modal__weekday {
+  position: absolute;
+  top: 18px;
+  left: clamp(20px, 3vw, 28px);
+  z-index: 1;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+}
+
+.day-modal__day {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 9vw, 6.4rem);
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+}
+
+.day-modal__month {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 4px;
+}
+
+.day-modal__month strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.day-modal__month .mono {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.68;
+}
+
+.day-modal__close {
+  position: relative;
+  z-index: 2;
+  margin-left: auto;
+  align-self: flex-start;
+}
+
+.day-modal__deco {
+  position: absolute;
+  right: -18px;
+  bottom: -34px;
+  z-index: 0;
+  width: clamp(130px, 22vw, 190px);
+  color: var(--m-text);
+  opacity: 0.12;
+  pointer-events: none;
+  animation: spin 40s linear infinite;
+}
+
+.day-modal__deco .icon {
+  width: 100%;
+  height: 100%;
+}
+
+.day-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(20px, 3.2vw, 32px);
+}
+
+.day-modal__label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: var(--muted);
+}
+
+.day-modal__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.day-modal__text {
+  font-size: clamp(1.06rem, 1.4vw, 1.18rem);
+  line-height: 1.66;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.day-modal__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .closing {
+    padding-block: 60px 30px;
+  }
+
+  .closing__title {
+    font-size: clamp(2.4rem, 14vw, 5rem);
+  }
+
+  .closing__mark--a {
+    top: 3%;
+    right: 5%;
+    width: 64px;
+    opacity: 0.45;
+  }
+
+  .closing__mark--b {
+    display: none;
+  }
+
+  .closing__tagline {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 10px;
+  }
+
+  .day-modal {
+    width: 100%;
+    max-height: 88svh;
+    border-radius: 24px;
+  }
+
+  .day-modal__band {
+    min-height: 140px;
+  }
+}
