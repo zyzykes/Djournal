@@ -1,4 +1,4 @@
-# 2026 — My Year, Day by Day
+# My Year, Day by Day
 
 > “Little things, ordinary days, unforgettable memories.”
 
