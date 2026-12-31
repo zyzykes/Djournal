@@ -1,6 +1,5 @@
 node_modules/
 dist/
-.commandcode/
 .vercel/
 .env
 .env.local
