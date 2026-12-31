@@ -174,41 +174,150 @@
   flex: none;
 }
 
-.year-switcher {
+.year-menu {
   position: relative;
   display: inline-flex;
   align-items: center;
   flex: none;
 }
 
-.year-switcher .icon {
-  position: absolute;
-  right: 10px;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-}
-
-.year-switcher__select {
-  appearance: none;
-  -webkit-appearance: none;
-  padding: 8px 30px 8px 14px;
+.year-menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px 7px 12px;
   border: 1.5px solid var(--ink);
   border-radius: 999px;
   background: var(--paper-2);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 700;
-  line-height: 1.1;
+  line-height: 1;
   cursor: pointer;
   transition:
     background 0.16s var(--ease),
-    border-color 0.16s var(--ease);
+    transform 0.16s var(--ease),
+    box-shadow 0.16s var(--ease);
 }
 
-.year-switcher__select:hover {
+.year-menu__trigger:hover {
   background: var(--yellow);
+  transform: translateY(-1px);
+}
+
+.year-menu__trigger:focus-visible,
+.year-menu__option:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.year-menu__trigger-label {
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+
+.year-menu__value {
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  min-width: 3.2ch;
+}
+
+.year-menu__trigger .icon {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.18s var(--ease);
+}
+
+.year-menu.is-open .year-menu__trigger {
+  background: var(--yellow);
+  box-shadow: 3px 3px 0 rgba(26, 26, 24, 0.12);
+}
+
+.year-menu.is-open .year-menu__trigger .icon {
+  transform: rotate(180deg);
+}
+
+.year-menu__panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 220px;
+  padding: 12px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  z-index: 40;
+}
+
+.year-menu__panel[hidden] {
+  display: none !important;
+}
+
+.year-menu__label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+}
+
+.year-menu__list {
+  display: grid;
+  gap: 8px;
+}
+
+.year-menu__option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper-2);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    transform 0.16s var(--ease),
+    background 0.16s var(--ease),
+    box-shadow 0.16s var(--ease);
+}
+
+.year-menu__option:hover {
+  background: #fffaf0;
+  transform: translateY(-1px);
+  box-shadow: 2px 2px 0 rgba(26, 26, 24, 0.08);
+}
+
+.year-menu__option.is-active {
+  background: var(--yellow);
+}
+
+.year-menu__option-year {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.year-menu__option-mark {
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(26, 26, 24, 0.18);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink-soft);
+}
+
+.year-menu__option.is-active .year-menu__option-mark {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
 }
 
 .pill {
@@ -625,15 +734,21 @@
     gap: 7px;
   }
 
-  .year-switcher__select {
-    padding: 8px 26px 8px 11px;
+  .year-menu__trigger {
+    padding: 7px 10px;
+    gap: 8px;
+  }
+
+  .year-menu__trigger-label {
+    display: none;
+  }
+
+  .year-menu__value {
     font-size: 0.78rem;
   }
 
-  .year-switcher .icon {
-    right: 8px;
-    width: 13px;
-    height: 13px;
+  .year-menu__panel {
+    width: 200px;
   }
 
   .logout-btn {
@@ -706,12 +821,12 @@
 }
 
 @media (max-width: 380px) {
-  .year-switcher__select {
-    padding: 7px 23px 7px 9px;
-    font-size: 0.74rem;
+  .year-menu__trigger {
+    padding: 7px 9px;
+    gap: 6px;
   }
 
-  .year-switcher .icon {
-    right: 6px;
+  .year-menu__value {
+    font-size: 0.74rem;
   }
 }
